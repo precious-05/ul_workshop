@@ -50,3 +50,20 @@ fetchProfileBtn.addEventListener("click", async () => {
 });
 
 console.log("Workshop Hub loaded successfully");
+const heading = document.querySelector(".hero h1");
+const text = heading.textContent;
+
+heading.textContent = "";
+
+let characterIndex = 0;
+const typingSpeed = 90;
+
+function typeText() {
+  if (characterIndex < text.length) {
+    heading.textContent += text.charAt(characterIndex);
+    characterIndex++;
+    setTimeout(typeText, typingSpeed);
+  }
+}
+
+typeText();
